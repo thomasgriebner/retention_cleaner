@@ -5,6 +5,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.retention_cleaner.const import DOMAIN
+from tests.helpers import get_integration_device
 
 
 async def test_binary_sensor_setup(hass: HomeAssistant, init_integration):
@@ -92,15 +93,7 @@ async def test_binary_sensor_device_info(hass: HomeAssistant, init_integration):
     assert entry.device_id is not None
 
     # Verify device info
-    # Handle HA version differences in device_registry API
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        # Older HA versions need hass parameter
-        device_registry = hass.helpers.device_registry.async_get(hass)
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None
     assert device.name == "Test Cleanup"
     assert device.model == "Folder retention rule"

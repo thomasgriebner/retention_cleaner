@@ -6,6 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.retention_cleaner.const import DOMAIN
+from tests.helpers import get_integration_device
 
 
 async def test_sensor_setup(hass: HomeAssistant, init_integration):
@@ -129,15 +130,7 @@ async def test_sensor_device_info(hass: HomeAssistant, init_integration):
     assert entry.device_id is not None
 
     # Verify device info
-    # Handle HA version differences in device_registry API
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        # Older HA versions need hass parameter
-        device_registry = hass.helpers.device_registry.async_get(hass)
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None
     assert device.name == "Test Cleanup"
     assert device.model == "Folder retention rule"
@@ -528,7 +521,6 @@ async def test_size_sensors_handle_missing_data(hass: HomeAssistant, init_integr
 
 async def test_size_sensors_linked_to_device(hass: HomeAssistant, init_integration):
     """Test size byte sensors are linked to the correct device."""
-    from custom_components.retention_cleaner.const import DOMAIN
 
     registry = er.async_get(hass)
 
@@ -540,14 +532,7 @@ async def test_size_sensors_linked_to_device(hass: HomeAssistant, init_integrati
     assert entry_old is not None, "older_than_retention_size_bytes entry should exist"
     assert entry_old.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert entry_total.device_id == device.id, "Should link to same device"
     assert entry_old.device_id == device.id, "Should link to same device"
@@ -595,14 +580,7 @@ async def test_base_path_sensor_linked_to_device(hass: HomeAssistant, init_integ
     assert entry is not None, "base_path sensor should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert entry.device_id == device.id, "Should link to same device"
 

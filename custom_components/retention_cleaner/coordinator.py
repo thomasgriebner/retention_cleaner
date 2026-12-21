@@ -904,6 +904,7 @@ class RetentionCleanerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         super().__init__(
             hass,
             logger=_LOGGER,
+            config_entry=entry,
             name=f"retention_cleaner_{entry.entry_id}",
             update_interval=timedelta(seconds=COORDINATOR_UPDATE_INTERVAL_SECONDS),
         )

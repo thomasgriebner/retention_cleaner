@@ -19,6 +19,7 @@ from custom_components.retention_cleaner.const import (
     CONF_RETENTION_DAYS,
     DOMAIN,
 )
+from tests.helpers import get_integration_device
 
 
 async def test_number_entity_setup(hass: HomeAssistant, init_integration):
@@ -139,14 +140,7 @@ async def test_number_entity_device_info(hass: HomeAssistant, init_integration):
     assert entry is not None, "Number entity should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert device.name == "Test Cleanup", "Device should have correct name"
     assert device.model == "Folder retention rule", "Device should have correct model"
@@ -407,14 +401,7 @@ async def test_number_max_deletes_device_info(hass: HomeAssistant, init_integrat
     assert entry is not None, "max_deletes entity should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert (
         DOMAIN,
@@ -611,14 +598,7 @@ async def test_number_keep_minimum_files_device_info(
     assert entry is not None, "keep_minimum_files entity should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert (
         DOMAIN,
@@ -823,14 +803,7 @@ async def test_number_max_files_in_folder_device_info(
     assert entry is not None, "max_files_in_folder entity should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert (
         DOMAIN,
