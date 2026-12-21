@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.2.1] - 2026-12-21
+
+### Fixed
+- Integration failed to load on Home Assistant 2026.11 and newer with `ImportError: cannot import name 'EntityCategory' from 'homeassistant.components.sensor'` (#39, #41). Thanks to PTST for the fix (#40).
+- The coordinator now passes its config entry to Home Assistant explicitly, as current Home Assistant versions expect.
+
+### Changed
+- Minimum Home Assistant version is now 2024.11.0 (declared in `hacs.json`).
+- CI tests against Python 3.12 and 3.14 and runs a weekly import check against the latest Home Assistant release, so breaking changes in Home Assistant show up before users hit them.
+
 ## [1.2.0] - 2026-02-03
 
 ### Added

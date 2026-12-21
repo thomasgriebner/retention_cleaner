@@ -16,6 +16,7 @@ from custom_components.retention_cleaner import (
 async def test_setup_entry_success(hass: HomeAssistant, mock_setup_entry):
     """Test successful setup of the integration."""
     mock_setup_entry.add_to_hass(hass)
+    mock_setup_entry.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
 
     # Mock filesystem operations but let real coordinator run
     with (
@@ -48,6 +49,7 @@ async def test_setup_entry_success(hass: HomeAssistant, mock_setup_entry):
 async def test_setup_entry_failure_first_refresh(hass: HomeAssistant, mock_setup_entry):
     """Test setup failure during first coordinator refresh."""
     mock_setup_entry.add_to_hass(hass)
+    mock_setup_entry.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
 
     # Mock filesystem to cause a scan failure
     with (
@@ -86,7 +88,9 @@ async def test_setup_multiple_entries(
 ):
     """Test setting up multiple config entries."""
     mock_setup_entry.add_to_hass(hass)
+    mock_setup_entry.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
     mock_setup_entry_no_dry_run.add_to_hass(hass)
+    mock_setup_entry_no_dry_run.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
 
     with (
         patch("pathlib.Path.exists", return_value=True),
@@ -116,6 +120,7 @@ async def test_setup_multiple_entries(
 async def test_platforms_setup(hass: HomeAssistant, mock_setup_entry):
     """Test that all platforms are set up."""
     mock_setup_entry.add_to_hass(hass)
+    mock_setup_entry.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
 
     with (
         patch("pathlib.Path.exists", return_value=True),
@@ -166,6 +171,7 @@ async def test_entry_reload(hass: HomeAssistant, init_integration):
 async def test_coordinator_initialization_params(hass: HomeAssistant, mock_setup_entry):
     """Test coordinator is initialized with correct parameters."""
     mock_setup_entry.add_to_hass(hass)
+    mock_setup_entry.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
 
     with (
         patch("pathlib.Path.exists", return_value=True),
@@ -191,6 +197,7 @@ async def test_coordinator_initialization_params(hass: HomeAssistant, mock_setup
 async def test_runtime_data_structure(hass: HomeAssistant, mock_setup_entry):
     """Test that runtime data is properly structured."""
     mock_setup_entry.add_to_hass(hass)
+    mock_setup_entry.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
 
     with (
         patch("pathlib.Path.exists", return_value=True),
@@ -215,6 +222,7 @@ async def test_runtime_data_structure(hass: HomeAssistant, mock_setup_entry):
 async def test_setup_entry_updates_options(hass: HomeAssistant, mock_setup_entry):
     """Test that options updates trigger coordinator update."""
     mock_setup_entry.add_to_hass(hass)
+    mock_setup_entry.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
 
     with (
         patch("pathlib.Path.exists", return_value=True),

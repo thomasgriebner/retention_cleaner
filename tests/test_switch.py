@@ -17,6 +17,7 @@ from custom_components.retention_cleaner.const import (
     CONF_REMOVE_EMPTY_FOLDERS,
     DOMAIN,
 )
+from tests.helpers import get_integration_device
 
 
 async def test_switch_dry_run_setup(hass: HomeAssistant, init_integration):
@@ -280,14 +281,7 @@ async def test_switch_dry_run_device_info(hass: HomeAssistant, init_integration)
     assert entry is not None, "Switch entity should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert device.name == "Test Cleanup", "Device should have correct name"
     assert device.model == "Folder retention rule", "Device should have correct model"
@@ -310,14 +304,7 @@ async def test_switch_remove_empty_folders_device_info(
     assert entry is not None, "Switch entity should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
 
 

@@ -29,6 +29,7 @@ from tests.conftest import (
     TEST_VALID_EXTENSIONS_ONLY,
     TEST_VALID_PATTERN,
 )
+from tests.helpers import get_integration_device
 
 
 async def test_text_entity_setup(hass: HomeAssistant, init_integration):
@@ -371,14 +372,7 @@ async def test_text_entity_device_info(hass: HomeAssistant, init_integration):
     assert entry is not None, "Pattern text entity should exist"
     assert entry.device_id is not None, "Should be linked to device"
 
-    try:
-        device_registry = hass.helpers.device_registry.async_get()
-    except TypeError:
-        device_registry = hass.helpers.device_registry.async_get(hass)
-
-    device = device_registry.async_get_device(
-        identifiers={(DOMAIN, init_integration.entry_id)}
-    )
+    device = get_integration_device(hass, init_integration)
     assert device is not None, "Device should exist"
     assert device.name == "Test Cleanup", "Device should have correct name"
     assert device.model == "Folder retention rule", "Device should have correct model"
